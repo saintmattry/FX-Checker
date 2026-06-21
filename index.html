@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FX Checker</title>
+
+    <link rel="stylesheet" href="./index.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="logo">
+            <div class="logo-box"></div>
+            <span>FX_CHECKER</span>
+        </div>
+
+        <div class="ticker">
+            <div>USD/JPY <span class="up">157.91 ▲ +0.04%</span></div>
+            <div>GBP/USD <span class="down">1.3575 ▼ -0.22%</span></div>
+            <div>USD/CHF <span class="up">0.9098 ▲ +0.13%</span></div>
+            <div>EUR/GBP <span class="up">0.8633 ▲ +0.11%</span></div>
+            <div>AUD/USD <span class="up">0.7208 ▲ +0.08%</span></div>
+        </div>
+
+        <div class="info">
+            55 CURRENCIES • EOD • ECB DATA
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <h2>CHECK THE RATE</h2>
+
+        <!-- CONVERTER -->
+        <section class="converter-card">
+
+            <div class="currency-box">
+                <label>SEND</label>
+                <input type="number" id="amount" value="1000">
+
+                <select id="from">
+                    <option value="USD">🇺🇸 USD</option>
+                    <option value="EUR">🇪🇺 EUR</option>
+                    <option value="GBP">🇬🇧 GBP</option>
+                </select>
+            </div>
+
+            <button id="swapBtn" class="swap-btn">⇄</button>
+
+            <div class="currency-box">
+                <label>RECEIVE</label>
+                <input type="text" id="result" readonly>
+
+                <select id="to">
+                    <option value="EUR">🇪🇺 EUR</option>
+                    <option value="USD">🇺🇸 USD</option>
+                    <option value="GBP">🇬🇧 GBP</option>
+                </select>
+            </div>
+
+            <div class="bottom-row">
+                <span id="rateText">1 USD = 0.8530 EUR</span>
+
+                <div class="actions">
+                    <button class="active">★ FAVORITED</button>
+                    <button>LOG CONVERSION</button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab active-tab">HISTORY</button>
+            <button class="tab">COMPARE</button>
+            <button class="tab">FAVORITES</button>
+            <button class="tab">LOG</button>
+        </div>
+
+
+        <!-- STATS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <small>OPEN</small>
+                <h3>0.8516</h3>
+            </div>
+
+            <div class="stat-card">
+                <small>LAST</small>
+                <h3>0.8530</h3>
+            </div>
+
+            <div class="stat-card">
+                <small>CHANGE</small>
+                <h3 class="green">+0.0014</h3>
+            </div>
+
+            <div class="stat-card">
+                <small>% CHANGE</small>
+                <h3 class="green">▲ +0.16%</h3>
+            </div>
+
+        </section>
+
+
+        <!-- RANGE -->
+        <div class="range-selector">
+            <button>1D</button>
+            <button>1W</button>
+            <button class="selected">1M</button>
+            <button>3M</button>
+            <button>1Y</button>
+            <button>5Y</button>
+        </div>
+
+
+        <!-- CHART -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>USD/EUR</h3>
+                <span>0.8530 • May 14 16:00 CET</span>
+            </div>
+
+            <canvas id="fxChart"></canvas>
+        </section>
+
+    </main>
+
+<script src="./index.js"></script>
+</body>
+</html>
